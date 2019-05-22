@@ -101,7 +101,7 @@
     <td>not null, primary key</td>
   </tr>
   <tr>
-    <td><code>author_id</code></td>
+    <td><code>user_id</code></td>
     <td>integer</td> 
     <td>not null, indexed, foreign key</td>
   </tr>
