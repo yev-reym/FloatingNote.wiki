@@ -32,7 +32,6 @@
         comments: [2,5,6],
         likedUsers: [2, 20,43],
         numLikes: 3,
-        isLiked: true,
         private: false    
       },
       5: {
@@ -45,7 +44,6 @@
         comments: [],
         likedUsers: [],
         numLikes: 0,
-        isLiked: false,
         private: true    
       }
     },
