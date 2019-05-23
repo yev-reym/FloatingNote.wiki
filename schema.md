@@ -44,7 +44,7 @@
 
 + `user_id` references `users`  
 + `track_id` references `tracks`
-+ index on `[:chirp_id, :user_id], unique: true`
++ index on `[:track_id, :user_id], unique: true`
 + Separate indices on `user_id` and `track_id` not needed since already created
 
 ## `comments`
