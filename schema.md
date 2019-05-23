@@ -1,163 +1,66 @@
-<h1> Database Schema </h1>
+# Database Schema
 
-<h2><code> users </code></h2>
+## `users`
+| column name       | data type | details                   |
+|:------------------|:---------:|:--------------------------|
+| `id`              | integer   | not null, primary key     |
+| `username`        | string    | not null, indexed, unique |
+| `email`           | string    | not null, indexed, unique |         
+| `password_digest` | string    | not null                  |
+| `session_token`   | string    | not null, indexed, unique |
+| `image_url`       | string    | null                      |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
 
-<table style="width:100%">
-  <tr>
-    <th>attribute</th>
-    <th>datatype</th> 
-    <th>details</th>
-  </tr>
-  <tr>
-    <td><code>id</code></td>
-    <td>integer</td> 
-    <td>not null, primary key</td>
-  </tr>
-  <tr>
-    <td><code>username</code></td>
-    <td>string</td> 
-    <td>not null, indexed, unique</td>
-  </tr>
-  <tr>
-    <td><code>email</code></td>
-    <td>string</td> 
-    <td>not null, indexed, unique</td>
-  </tr>
-  <tr>
-    <td><code>session_token</code></td>
-    <td>string</td> 
-    <td>not null, indexed, unique</td>
-  </tr>
-  <tr>
-    <td><code>password_digest</code></td>
-    <td>string</td> 
-    <td>not null</td>
-  </tr>
-  <tr>
-    <td><code>created_at</code></td>
-    <td>datetime</td> 
-    <td>not null</td>
-  </tr>
-  <tr>
-    <td><code>updated_at</code></td>
-    <td>datetime</td> 
-    <td>not null</td>
-  </tr>
-</table>
++ index on `username, unique: true`
++ index on `email, unique: true`
++ index on `session_token, unique: true`
+  
+## `tracks`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `title`              | string    | not null                       |
+| `description`        | text      | not null                       |
+| `image_url`          | string    | null                           |
+| `track_url`          | string    | not null                       |
+| `private_status`     | boolean   | not null, `default: false`     |
+| `uploader_id`        | integer   | not null, indexed, foreign key |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
 
++ `uploader_id` references `users`
++ index on `uploader_id`
++ index on `track_url`
+  
+## `likes`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `user_id`         | integer   | not null, indexed, foreign key |
+| `track_id`        | integer   | not null, indexed, foreign key |             
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
 
-<h2><code> comments </code></h2>
++ `user_id` references `users`  
++ `track_id` references `tracks`
++ index on `[:chirp_id, :user_id], unique: true`
++ Separate indices on `user_id` and `track_id` not needed since already created
 
-<table style="width:100%">
-    <tr>
-    <th>attribute</th>
-    <th>datatype</th> 
-    <th>details</th>
-  </tr>
-  <tr>
-    <td><code>id</code></td>
-    <td>integer</td> 
-    <td>not null, primary key</td>
-  </tr>
-  <tr>
-    <td><code>content</code></td>
-    <td>text</td> 
-    <td>not null</td>
-  </tr>
-  <tr>
-    <td><code>track_time_location</code></td>
-    <td>time</td> 
-    <td>not null, indexed</td>
-  </tr>
-  <tr>
-    <td><code>author_id</code></td>
-    <td>integer</td> 
-    <td>not null, indexed, foreign key</td>
-  </tr>
- <tr>
-    <td><code>created_at</code></td>
-    <td>datetime</td> 
-    <td>not null</td>
-  </tr>
-  <tr>
-    <td><code>updated_at</code></td>
-    <td>datetime</td> 
-    <td>not null</td>
-  </tr>
-</table>
+## `comments`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `body`            | text      | not null, primary key          |
+| `track_location`  | time      | not null, primary key          |
+| `user_id`         | integer   | not null, indexed, foreign key |
+| `track_id`        | integer   | not null, indexed, foreign key |             
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
 
++ `user_id` references `users`  
++ `track_id` references `tracks`
++ index on `track_location, unique: true`
++ index on `user_id`
++ index on `track_id`
 
-<h2><code> likes </code></h2>
-
-<table style="width:100%">
-     <tr>
-    <th>attribute</th>
-    <th>datatype</th> 
-    <th>details</th>
-  </tr>
-  <tr>
-    <td><code>id</code></td>
-    <td>integer</td> 
-    <td>not null, primary key</td>
-  </tr>
-  <tr>
-    <td><code>user_id</code></td>
-    <td>integer</td> 
-    <td>not null, indexed, foreign key</td>
-  </tr>
-  <tr>
-    <td><code>track_id</code></td>
-    <td>integer</td> 
-    <td>not null, indexed, foreign key</td>
-  </tr>
- <tr>
-    <td><code>created_at</code></td>
-    <td>datetime</td> 
-    <td>not null</td>
-  </tr>
-  <tr>
-    <td><code>updated_at</code></td>
-    <td>datetime</td> 
-    <td>not null</td>
-  </tr>
-</table>
-
-<h2><code> tracks </code></h2>
-
-<table style="width:100%">
-    <tr>
-    <th>attribute</th>
-    <th>datatype</th> 
-    <th>details</th>
-  </tr>
-  <tr>
-    <td><code>id</code></td>
-    <td>integer</td> 
-    <td>not null, primary key</td>
-  </tr>
-  <tr>
-    <td><code>artist</code></td>
-    <td>string</td> 
-    <td>not null</td>
-  </tr>
-  <tr>
-    <td><code>album</code></td>
-    <td>string</td> 
-    <td>not null</td>
-  </tr>
-  <tr>
-    <td><code>label</code></td>
-    <td>string</td> 
-    <td>not null</td>
-  </tr>
- <tr>
-    <td><code>created_at</code></td>
-    <td>datetime</td> 
-    <td>not null</td>
-  </tr>
-  <tr>
-    <td><code>updated_at</code></td>
-    <td>datetime</td> 
-    <td>not null</td>
-  </tr>
-</table>
