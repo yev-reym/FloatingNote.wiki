@@ -2,9 +2,7 @@ Welcome to the FloatingNote wiki! Click on a link to navigate to a particular se
 
 # FloatingNote Design Documentation
 
-<ul>
-<li><a href="https://github.com/yev-reym/FloatingNote/wiki/mvp-list"> MVP List </a></li>
-<li><a href="https://github.com/yev-reym/FloatingNote/wiki/schema"> Schema </a></li>
-<ul>
-
++ [MVP List](MVP-List)
++ [Schema](Schema)
++ [Sample State](Sample-State)
 
