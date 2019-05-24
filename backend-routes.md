@@ -17,14 +17,15 @@
 
 ### `tracks`
 + `GET /api/tracks` - get index of tracks (eventually filtered by `data`/`params` if time permits)
-+ `GET /api/tracks/:track_id` - show a specific track 
++ `GET /api/users/:user_id/tracks` - get index of tracks for a particular user
++ `GET /api/tracks/:track_id` - get a specific track 
 + `POST /api/tracks` - upload/create a new track
 + `PATCH /api/tracks/:track_id` - edit an already existing track
 + `DELETE /api/tracks/:track_id` - delete an uploaded track 
 
 ### `comments`
 + `GET /api/tracks/:track_id/comments` - get index of comments for a particular track
-+ `GET /api/comments/:comment_id` - show a specific comment
++ `GET /api/comments/:comment_id` - get a specific comment
 + `POST /api/tracks/:track_id/comments` - create a comment on a particular track
 + `PATCH /api/comments/:comment_id` - edit a comment
 + `DELETE /api/comments/:comment_id` - delete a comment
