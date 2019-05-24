@@ -7,8 +7,8 @@
          username: "username1",
          email: "email1",
          imgUrl: "img_url",
-         uploadedTracks: [1,2,3,4,5],
-         likedTracks: [45,200,60,9],
+         uploadedTracksIds: [1,2,3,4,5],
+         likedTracksIds: [45,200,60,9],
          commentIds: []
       },
       2: {
@@ -16,8 +16,8 @@
          username: "username2",
          email: "email2",
          imgUrl: "img_url",
-         uploadedTracks: [10,11,12,18],
-         likedTracks: [99,200,60,4]
+         uploadedTracksIds: [10,11,12,18],
+         likedTracksIds: [99,200,60,4]
          commentIds: [4,19]
       },
     },
