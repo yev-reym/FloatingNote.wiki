@@ -8,7 +8,6 @@
 
 ### `users`
 + `GET /api/users/:user_id` - get user info, will be artist (comments, likes, tracks, username)
-+ `PATCH /api/users/:user_id` - edit user info (comments, likes, tracks)
 + `POST /api/users` - sign up a new user
 
 ### `session`
@@ -25,7 +24,6 @@
 
 ### `comments`
 + `GET /api/tracks/:track_id/comments` - get index of comments for a particular track
-+ `GET /api/comments/:comment_id` - get a specific comment
 + `POST /api/tracks/:track_id/comments` - create a comment on a particular track
 + `PATCH /api/comments/:comment_id` - edit a comment
 + `DELETE /api/comments/:comment_id` - delete a comment
