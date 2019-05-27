@@ -5,7 +5,7 @@
   + `SessionForm`
 + `/signup`
   + `SessionForm`
-+ `/tracks`  - for tracks on the root page
++ `/discover`
   + `TrackIndex`
     + `TrackIndexItem`
 + `/users/:userId`
