@@ -1,9 +1,6 @@
 ## Frontend Routes
 
 + `/`
-+ `/login`
-  + `SessionForm`
-+ `/signup`
   + `SessionForm`
 + `/discover`
   + `TrackIndex`
@@ -12,7 +9,7 @@
   + `ProfileComponent`
   + `TrackIndex`
     + `TrackIndexItem`
-+ `/tracks/new`
++ `/upload`
   + `TrackForm`
 + `/tracks/:trackId`
   + `TrackShow`
